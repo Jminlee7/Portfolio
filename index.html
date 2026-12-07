@@ -219,6 +219,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .step .lv i{height:6px;flex:1;border-radius:3px;background:var(--line)}
 .step .lv i.f{background:var(--ink)}
 .step.lead{background:var(--block);color:#f1efea}.step.lead .n{color:#bdb8ae}.step.lead .lv i{background:#3a3834}.step.lead .lv i.f{background:var(--sand)}
+.steps.g{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .legend{font-size:13px;color:var(--mute)}
 .callout{background:var(--sand);color:var(--sand-ink);border-radius:4px;padding:clamp(20px,3vw,32px);margin:24px 0;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center}
@@ -258,12 +259,47 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <script>
 {
 const P=[
- {id:'robotaxi',feat:1,title:'Robotaxi user journey',client:'Hyundai Motor Group',summary:'Riding along with Waymo users in San Francisco and Phoenix to shape Hyundai\'s US autonomous taxi.',type:'Generative',product:'Physical',market:'US',methods:'Shadowing, IDI, FGD',img:'assets/img/waymo-street.jpg',tone:'photo'},
- {id:'samsung',feat:1,title:'Online purchase experience',client:'Samsung',summary:'Finding where shoppers struggle in Samsung\'s web and app purchase journey, and how to fix it.',type:'Evaluative',product:'Digital',market:'Global',methods:'Usability testing',tone:'t-black'},
- {id:'future-cs',feat:1,title:'Digital customer journey',client:'Hyundai Motor Company',summary:'Rethinking how Hyundai\'s customer decision journey moves online.',type:'Generative',product:'Digital',market:'Korea',methods:'Survey, FGD, workshops',tone:'t-sand'},
- {id:'lighting',feat:1,title:'Interior lighting clinic',client:'Hyundai Motor Group',summary:'Testing which cabin light brightness and color European drivers prefer, in real cars.',type:'Evaluative',product:'Physical',market:'Germany',methods:'Product clinic',tone:'t-grey'},
- {id:'india',title:'India market intelligence',client:'Kia',summary:'What Indian car buyers value, and how Kia can grow its share.',type:'Generative',product:'Physical',market:'India',methods:'Survey, home visits, FGD, expert IDI',tone:'t-sand'},
- {id:'materials',title:'Sustainable materials clinic',client:'Kia',summary:'How European consumers judge eco-friendly interior and exterior materials.',type:'Evaluative',product:'Physical',market:'Europe',methods:'Product clinic',tone:'t-black'}
+ {id:'robotaxi',feat:1,title:'Robotaxi user journey',client:'Hyundai Motor Group',year:'2024',summary:'Riding along with Waymo users in San Francisco and Phoenix to shape Hyundai\'s US autonomous taxi.',type:'Generative',product:'Physical',market:'US',methods:'Shadowing, IDI, FGD',img:'assets/img/waymo-street.jpg',tone:'photo'},
+ {id:'samsung',role:'Took notes in the UX sessions and wrote the findings report.',feat:1,title:'Customer support experience',client:'Samsung',year:'2022',summary:'Testing Samsung\'s support channels, from service centers to web, chat, and app, with customers in Indonesia.',type:'Evaluative',product:'Digital',market:'Indonesia',methods:'Scenario testing, IDI',tone:'t-black',
+  cs:{context:'Samsung tracks service NPS around the world. This qualitative country study looked at why customers in Indonesia recommend, or warn others about, Samsung after getting help across six support channels: walk-in service centers, in-home repair, the call center, Samsung.com support, live chat, and the Samsung Members app.',
+  q:'What turns a support experience into a promoter or a detractor, and where do Samsung\'s digital support channels fall behind competitors?',
+  qs:['What drives promoters and detractors at each support channel?','Where do customers get stuck on Samsung.com support, chat, and the app?','How does Samsung compare with Oppo and LG on the same tasks?'],
+  steps:[['Recruiting','Samsung, Oppo, and LG users by the device they use daily; promoters and detractors'],['In-depth interviews','Service center, in-home, and call center experiences'],['UX focus groups','Scenario tasks on web, chat, and app, observed through a one-way mirror'],['Pain & delight probing','Follow-up on each task, channel by channel']],
+  why:'Support problems on a website are hard to recall in an interview. Giving people real tasks, such as "find how to update your phone software" or "find the camera guide for Galaxy Z Fold3", showed exactly where search and navigation broke down.',
+  ins:[['Waiting without information','The two biggest complaints: not knowing how long the wait will be, and having nothing to do while waiting.'],['Dropped calls feel deliberate','When a call dropped, customers assumed it was cut to avoid toll charges, which damaged trust in the call center.'],['Search that doesn\'t forgive','Customers expected support search to work like Samsung.com\'s global search. Limited keywords and no typo tolerance led to dead ends.']],
+  rec:['Notify customers proactively about wait times, delays, and cost changes','Call customers back right away after a dropped call','Merge support and Samsung.com search, and tolerate typos','Raise awareness of the Members app and rename features in plain words']}},
+ {id:'future-cs',role:'Ran fieldwork and wrote the findings report.',feat:1,title:'Next-gen customer journey',client:'Hyundai Motor Company',year:'2025',summary:'Mapping where Hyundai\'s customer journey breaks, from first search to repurchase, to design a digital-first process.',type:'Generative',product:'Digital',market:'Korea',methods:'IDI, FGD, workshop, survey',tone:'t-sand',
+  cs:{context:'Hyundai\'s customer service planning team was preparing a digital-first customer decision journey (CDJ) covering everything from first search through purchase, delivery, ownership, and repurchase.',
+  q:'Where does today\'s journey break, what do other brands do better, and what should Hyundai change first?',
+  qs:['How do customers search, buy, and stay with Hyundai today, and where are they unhappy?','How do leading brands inside and outside the car industry handle the same moments?','Which improvements matter most to customers, and to which groups?'],
+  steps:[['Staff & benchmark interviews','n=26: 22 Hyundai staff across 9 teams, plus 4 leading brands in other industries'],['Customer focus groups','n=24 in 5 groups: first-time buyers, repurchasers, Genesis owners, regional 30s–40s and 50s'],['Employee workshop','Turned findings into hypotheses for internal change'],['Survey','n=1,000 across car brands and non-car brands (finance, electronics, retail)'],['Expert interviews','n=3: customer journey, consumer psychology, digital marketing']],
+  why:'Qualitative work first found the problems and built hypotheses with the people who would own the fixes. The survey then tested those hypotheses at scale and against brands customers compare Hyundai with, even outside the car industry.',
+  ins:[['Personal, but not connected','Customers expect app-level personalization from a car brand, but data from each touchpoint is not linked into one customer view.'],['Each generation shops differently','People in their 20s and 30s research online and avoid sales pressure, people in their 40s and 50s mix channels, and those over 60 rely on a sales consultant they trust.'],['Official channels lose to unofficial ones','Customers learn from YouTube and forums. Hyundai\'s own channels feel promotional, while leading competitors share useful, informative content.']],
+  rec:['Collect customer data where it gives customers clear value, and build a single customer view','Tailor channels and care by customer group','Give official online channels a distinct, useful role','Standardize communication between contract and delivery','Keep caring for owners through ownership and repurchase']}},
+ {id:'lighting',role:'Set up the in-car clinic, ran fieldwork on site in Germany, and wrote the findings report.',feat:1,title:'Interior lighting clinic',client:'Hyundai Motor Group',year:'2023',summary:'Testing which cabin light brightness and color European drivers prefer, in real cars.',type:'Evaluative',product:'Physical',market:'Germany',methods:'Product clinic',tone:'t-grey',
+  cs:{context:'Hyundai was developing interior lighting for its European models: the instrument cluster, infotainment display, symbols, indicators, and gear selector. European drivers can judge light differently from Korean drivers, so the team needed local evidence before locking specs.',
+  q:'What brightness and color make interior lighting feel harmonious, readable, and safe to European drivers, at night and at dusk?',
+  qs:['How bright should displays and symbols be in each driving condition?','Which colors should indicators and the gear selector use?','How does Hyundai compare with premium benchmarks?'],
+  steps:[['In-car clinic in Hanau, Germany','n=40 German drivers'],['Benchmark comparison','Hyundai samples vs. premium European models'],['Simulated lighting','Night and dusk conditions set up on site'],['Ratings + interviews','7-point scales and reasons, element by element']],
+  why:'Light is judged in context. Testing in real cars under simulated night and dusk conditions gave far more reliable answers than showing images or single parts.',
+  ins:[['Harmony beats any single light','Drivers judged the cabin as a whole. The setup with the most consistent lighting across the cabin scored clearly highest.'],['Brighter at the bottom, softer at the top','At night drivers wanted a brighter minimum to read displays, but a lower maximum to avoid glare.'],['Color carries meaning','Drivers preferred one base color for indicators, with red and green only by function, and red for the Park position because it signals "stop".']],
+  rec:['Recommended brightness targets for cluster and display by condition','Recommended symbol white tone','Unified indicator color logic: amber base, red/green by function, red for Park']}},
+ {id:'india',role:'Set up fieldwork, ran it on site in India, and wrote the findings report.',title:'India market intelligence',client:'Kia',year:'2026',summary:'What Indian car buyers value, and why people who like Kia still don\'t consider it.',type:'Generative',product:'Physical',market:'India',methods:'Survey, FGD, home visits, expert IDI',tone:'t-sand',
+  cs:{context:'India\'s car market is growing fast and shifting to SUVs. Kia wanted to strengthen its position and build a "youthful and aspirational" brand image.',
+  q:'What shapes brand image in India, and how can Kia turn preference into purchase?',
+  qs:['What builds or weakens a car brand\'s image for Indian buyers?','How can Kia defend and grow in its key SUV and MPV segments?','Which consumers should Kia focus on?'],
+  steps:[['Nationwide survey','n=4,603 owners and intenders across brands and segments'],['Focus groups','6 groups in Bengaluru, Mumbai, and New Delhi: Kia owners and competitor owners'],['Home-visit ethnography','Kia loyalists and switchers'],['Expert interviews','Influencers, journalists, and an auto consultant']],
+  why:'The survey sized the gaps across segments and regions. Focus groups and home visits explained the reasons behind them in people\'s own words and homes.',
+  ins:[['Liked, but not considered','Many buyers view Kia positively, yet most in key SUV segments never put it on their shortlist.'],['Trust beats features','Parts availability, service experience, and resale value were the main barriers, ahead of product features.'],['SUVs are the default','For Indian buyers, an SUV is no longer an upgrade but the standard choice.']],
+  rec:['Pair the "smart and youthful" image with clear trust signals: service, parts, resale','Close the gap between preference and consideration in A/B SUVs','Consider more rugged, tech-forward larger SUVs']}},
+ {id:'materials',role:'Set up fieldwork, ran it on site, and wrote the findings report.',title:'Sustainable materials & brand',client:'Kia',year:'2025',summary:'How drivers in Korea, Germany, and the US judge "eco-friendly" cars, materials, and Kia\'s sustainability story.',type:'Generative',product:'Physical',market:'Korea · Germany · US',methods:'FGD, survey, expert IDI',tone:'t-black',
+  cs:{context:'Kia uses recycled and bio-based materials, has gone leather-free, and supports ocean cleanup projects. But these efforts lacked one consistent story that customers would believe.',
+  q:'Does sustainability change how people feel about a car brand, and how should Kia talk about it?',
+  qs:['Does "eco-friendly" affect brand attitude and purchase?','What builds an eco image in the car industry?','How do people judge eco-friendly materials, and a new speckled design?'],
+  steps:[['Focus groups','5 groups each in Seoul and Frankfurt (50 people), by eco involvement plus EV and Kia owners'],['Walk-in surveys','n=138 Korea, n=144 Germany'],['US design test','n=160 walk-in, n=300 online, n=50 exit interviews in California'],['Expert interviews','n=3: industry and marketing experts']],
+  why:'Running the same study in three countries showed which reactions were universal and which were cultural, before Kia committed to a global message.',
+  ins:[['Eco supports, it doesn\'t sell','Sustainability is rarely a reason to buy, but it shapes how people feel about a brand when paired with quality and design.'],['Trust needs proof','People believe eco brands that are authentic, tangible, and consistent, not one-off campaigns.'],['No trade-offs allowed','In every country, people would not give up quality, durability, or price for eco materials.']],
+  rec:['Lead with proven durability and progressive technology, not "eco" alone','Keep the speckled design separate from eco claims to avoid greenwashing, and use it selectively','Explain why Kia supports ocean cleanup, and add visible local projects']}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=p=>`<a class="card" href="#${p.id}"><div class="thumb ${p.img?'photo':p.tone}">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:''}<span class="client">${esc(p.client)}</span><span class="p">${esc(p.title)}</span></div><h3>${esc(p.summary)}</h3><div class="tags"><span class="tag">${p.type}</span><span class="tag">${p.product}</span><span class="tag">${esc(p.market)}</span><span class="tag">${esc(p.methods)}</span></div></a>`;
@@ -282,7 +318,7 @@ try{const s=localStorage.getItem('jl-filter');if(F.includes(s))cur=s}catch(_){}
 renderAll();
 
 const head=p=>`<div class="cs-hero"><a class="back" href="#projects">← All projects</a><h1>${esc(p.title)}</h1><p class="sub">${esc(p.summary)}</p>
-<div class="cs-meta"><div><b>Client</b>${esc(p.client)}</div><div><b>Research type</b>${p.type}</div><div><b>Product</b>${p.product} · ${esc(p.market)}</div><div><b>Methods</b>${esc(p.methods)}</div></div></div>`;
+<div class="cs-meta"><div><b>Client</b>${esc(p.client)}</div><div><b>Research type</b>${p.type}</div><div><b>Product · Market</b>${p.product} · ${esc(p.market)}</div><div><b>Methods</b>${esc(p.methods)}</div></div></div>`;
 const pager=i=>{const pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];return `<div class="pager"><a class="btn" href="#${pr.id}">← ${esc(pr.title)}</a><a class="btn" href="#${nx.id}">${esc(nx.title)} →</a></div>`};
 
 const lv=n=>[1,2,3].map(k=>`<i class="${k<=n?'f':''}"></i>`).join('');
@@ -350,6 +386,11 @@ const ROBO=`
  </div>
 </div></div>`;
 
+function gen(p){const c=p.cs;if(!c)return soon(p);return `<div class="sec"><h2>Context</h2><div><p class="big">${esc(c.context)}</p>${p.role?`<p><b>My role:</b> ${esc(p.role)}</p>`:''}<p class="mute">${esc(p.year)} · ${esc(p.market)}</p></div></div>
+<div class="sec"><h2>Problem</h2><div><p class="big">${esc(c.q)}</p><ol class="rq">${c.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div></div>
+<div class="sec"><h2>Approach</h2><div><div class="steps g">${c.steps.map(t=>`<div class="step"><b>${esc(t[0])}</b><span class="n">${esc(t[1])}</span></div>`).join('')}</div><p><b>Why this approach:</b> ${esc(c.why)}</p></div></div>
+<div class="sec"><h2>Insights</h2><div><div class="pillars">${c.ins.map(t=>`<div class="pillar"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div></div></div>
+<div class="sec"><h2>Recommendations</h2><div><div class="next">${c.rec.map(r=>`<div><p style="color:var(--ink)">${esc(r)}</p></div>`).join('')}</div></div></div>`}
 function soon(p){return `<div class="soon"><h2>Full case study coming soon</h2><p class="mute" style="margin:0">This page will cover the context, research questions, approach, key insights, and impact of the study.</p></div>`}
 
 const views=['home','about','projects'];
@@ -358,7 +399,7 @@ function route(){
  const h=location.hash.slice(1)||'home';
  const i=P.findIndex(p=>p.id===h);
  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
- if(i>-1){const p=P[i];document.getElementById('case').innerHTML=head(p)+(p.id==='robotaxi'?ROBO:soon(p))+pager(i);document.getElementById('v-case').classList.add('on');document.title=p.title+' — Jungmin Lee'}
+ if(i>-1){const p=P[i];document.getElementById('case').innerHTML=head(p)+(p.id==='robotaxi'?ROBO:gen(p))+pager(i);document.getElementById('v-case').classList.add('on');document.title=p.title+' — Jungmin Lee'}
  else{const v=views.includes(h)?h:'home';document.getElementById('v-'+v).classList.add('on');document.title='Jungmin Lee — UX Researcher'}
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.dataset.r===h||(i>-1&&a.dataset.r==='projects')));
  nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
