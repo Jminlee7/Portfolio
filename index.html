@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jungmin Lee — UX Researcher</title>
+<meta name="description" content="Jungmin Lee is a mixed-methods UX researcher turning user and market insights into product strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, editorial, confident — a researcher's printed portfolio book
+   IDEA: a minimal portfolio booklet: big black "Project" blocks, sand pages, white air
+   PICTURE: field photos where they exist; otherwise solid type-led project tiles
+   COLOUR and TYPE: white / near-black / warm grey / sand #c9b896 accent · Poppins headings + Inter body
+   LAYOUT: sticky top nav, hash-routed views (home, about, projects, case study), 1180px max */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--ink:light-dark(#121212,#f1efea);--mute:light-dark(#5e5c58,#a9a59d);--panel:light-dark(#f3f2ef,#1d1c1a);--line:light-dark(#e3e1dc,#2d2b28);--sand:#c9b896;--sand-ink:#2a2418;--block:light-dark(#121212,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.p{font-family:Poppins,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+.mute{color:var(--mute)}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:600 18px Poppins,sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+.links a.cur{background:var(--panel)}
+.btns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:none;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.links a:focus-visible,.chip:focus-visible,.card:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.menu{display:none}
+@media(max-width:760px){
+ .menu{display:inline-flex}
+ .links,.btns{display:none}
+ .nav.open .wrap{flex-wrap:wrap;padding-bottom:16px}
+ .nav.open .links{display:flex;flex-direction:column;width:100%;order:3}
+ .nav.open .btns{display:flex;width:100%;order:4}
+ .nav.open .btns .btn{flex:1}
+}
+</style>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="logo" href="#home">Jungmin Lee</a>
+  <nav class="links" aria-label="Main">
+   <a href="#home" data-r="home">Home</a>
+   <a href="#about" data-r="about">About</a>
+   <a href="#projects" data-r="projects">Projects</a>
+  </nav>
+  <div class="btns">
+   <a class="btn" href="https://www.linkedin.com/in/jungmin92/" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener" id="resumeBtn">Resume</a>
+  </div>
+  <button class="btn menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:700;letter-spacing:-.02em}
+.hero .lede{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:22px 0 28px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
+.collage .ph{grid-column:1/3;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:var(--panel)}
+.collage .ph img{width:100%;height:100%;object-fit:cover}
+.tile{border-radius:4px;padding:18px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .p{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+.t-black{background:var(--block);color:#f1efea}.t-sand{background:var(--sand);color:var(--sand-ink)}
+.t-grey{background:var(--panel)}
+.small{font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+.sec-h a{font-weight:600;text-underline-offset:4px}
+</style>
+<section class="view" id="v-home">
+ <div class="band"><div class="wrap hero">
+  <div>
+   <p class="mute" style="margin:0 0 14px;font-weight:500">UX Researcher · Mixed-Methods · MHCI+D @ UW</p>
+   <h1>Turning user &amp; market insights into product strategy.</h1>
+   <p class="lede">~5 years leading end-to-end research for global clients including Hyundai, Kia, and Samsung, across physical and digital products.</p>
+   <div class="meta"><span>Seattle, WA</span><span>US · Europe · India · Korea</span><span>Generative &amp; evaluative</span></div>
+  </div>
+  <div class="collage" aria-hidden="true">
+   <div class="ph"><img src="assets/img/in-ride-phone.jpg" alt=""></div>
+   <div class="tile t-black"><span class="small">Featured</span><span class="p">Research<br>Portfolio</span></div>
+   <div class="tile t-sand"><span class="small">2021 – 2026</span><span class="p">4 markets<br>6 studies</span></div>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Selected work</h2><a href="#projects">All projects →</a></div>
+  <div class="grid feat" id="featGrid"></div>
+ </div></div>
+</section>
+
+<!-- ============ PROJECT CARDS (shared) ============ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.grid.all{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.grid.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.grid.all{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.thumb{aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,24px)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.thumb .p{position:relative;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.01em}
+.thumb .client{position:relative;font-size:13px;font-weight:600}
+.thumb.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.thumb.photo .p,.thumb.photo .client{z-index:1;color:#fff}
+.card:hover .thumb img{transform:scale(1.03)}
+.card h3{font:500 16.5px/1.45 Inter,sans-serif;margin:14px 0 4px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--panel);white-space:nowrap}
+</style>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--panel);border-radius:4px}
+</style>
+<section class="view" id="v-projects">
+ <div class="band"><div class="wrap">
+  <div class="sec-h"><h2>Projects</h2><span class="mute small" id="count"></span></div>
+  <div class="chips" role="group" aria-label="Filter projects" id="chips"></div>
+  <div class="grid all" id="allGrid"></div>
+ </div></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.about h2{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+.about .bio p{font-size:18px;margin:0 0 16px;max-width:62ch}
+.facts{display:grid;gap:28px;margin-top:40px}
+.facts h3{font-size:14px;font-weight:600;color:var(--mute);font-family:Inter,sans-serif;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.facts li span:last-child{color:var(--mute)}
+.contact{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-about">
+ <div class="band"><div class="wrap about">
+  <div>
+   <h2>Hi, I'm Jungmin.</h2>
+   <p class="mute" style="margin-top:16px">UX Researcher based in Seattle</p>
+  </div>
+  <div class="bio">
+   <p>Mixed-methods UX researcher with ~5 years of experience. Led end-to-end research for global clients including Hyundai, Kia, and Samsung, across physical and digital products in the US, Europe, India, and Korea.</p>
+   <p>Skilled at connecting market context with user needs to drive product decisions, using methods from shadowing and focus groups to clinics and surveys. Currently pursuing an MS in Human Centered Design &amp; Engineering (MHCI+D) at the University of Washington, with a growing focus on product thinking.</p>
+   <div class="contact">
+    <a class="btn solid" href="mailto:tidlsfld@gmail.com">tidlsfld@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/jungmin92/" target="_blank" rel="noopener">LinkedIn</a>
+   </div>
+   <div class="facts">
+    <div><h3>Research methods</h3><ul>
+     <li><span>Generative</span><span>Shadowing, in-depth interviews, focus groups, home visits, expert interviews, workshops</span></li>
+     <li><span>Evaluative</span><span>Usability testing, product clinics, concept testing</span></li>
+     <li><span>Quantitative</span><span>Survey design, NPS / CSAT, KPI tracking, statistical analysis</span></li>
+    </ul></div>
+    <div><h3>Experience</h3><ul>
+     <li><span>Research Manager, Customer Experience · Ipsos Korea</span><span>2021 – 2026</span></li>
+    </ul></div>
+    <div><h3>Education</h3><ul>
+     <li><span>MS, Human Centered Design &amp; Engineering (MHCI+D) · University of Washington</span><span>Expected 2027</span></li>
+     <li><span>MA, Chinese Language Education · Ewha Womans University</span><span>2021</span></li>
+     <li><span>BA, Chinese Language and Literature · Sookmyung Women's University</span><span>2018</span></li>
+    </ul></div>
+    <div><h3>Languages &amp; tools</h3><ul>
+     <li><span>Korean (native) · English (fluent) · Chinese (fluent) · Japanese (basic)</span></li>
+     <li><span>IBM SPSS · Advanced Excel · PowerPoint data visualization</span></li>
+    </ul></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<style>
+.cs-hero{padding:clamp(32px,5vw,64px) 0 0}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none;color:var(--mute)}
+.cs-hero h1{font-size:clamp(34px,5.2vw,60px);font-weight:700;letter-spacing:-.015em;max-width:18ch;margin-top:12px}
+.cs-hero .sub{font-size:19px;max-width:60ch;margin:18px 0 0;color:var(--mute)}
+.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:36px 0}
+.cs-meta div{background:var(--bg);padding:16px 18px}
+.cs-meta b{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:4px}
+@media(max-width:700px){.cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cover{aspect-ratio:21/9;border-radius:4px;overflow:hidden;background:var(--panel)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.sec>h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);position:sticky;top:96px;align-self:start}
+.sec .big{font:600 clamp(22px,2.6vw,30px)/1.25 Poppins,sans-serif;margin:0 0 20px;text-wrap:balance}
+.sec p{max-width:68ch;margin:0 0 14px}
+@media(max-width:760px){.sec{grid-template-columns:1fr}.sec>h2{position:static}}
+.rq{counter-reset:q;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.rq li{counter-increment:q;padding:16px 18px 16px 56px;background:var(--panel);border-radius:4px;position:relative}
+.rq li::before{content:counter(q);position:absolute;left:18px;top:14px;font:700 20px Poppins,sans-serif;color:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0}
+.step{background:var(--panel);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step b{font:600 15px/1.3 Poppins,sans-serif}
+.step .n{font-size:13px;color:var(--mute)}
+.step .lv{display:flex;gap:4px;margin-top:auto;padding-top:10px}
+.step .lv i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.step .lv i.f{background:var(--ink)}
+.step.lead{background:var(--block);color:#f1efea}.step.lead .n{color:#bdb8ae}.step.lead .lv i{background:#3a3834}.step.lead .lv i.f{background:var(--sand)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend{font-size:13px;color:var(--mute)}
+.callout{background:var(--sand);color:var(--sand-ink);border-radius:4px;padding:clamp(20px,3vw,32px);margin:24px 0;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center}
+.callout h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.callout p{margin:0}
+.callout img{border-radius:4px;max-height:260px;margin:0 auto}
+@media(max-width:700px){.callout{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pair figure{margin:0}.pair img{border-radius:4px;width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.bar{display:flex;height:44px;border-radius:4px;overflow:hidden;margin:16px 0 8px;font-size:13px;font-weight:600}
+.bar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.pillar{border-top:3px solid var(--ink);padding-top:16px}
+.pillar h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.pillar p{font-size:15.5px;margin:0}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.next div{background:var(--panel);border-radius:4px;padding:18px}
+.next b{display:block;font:600 16px Poppins,sans-serif;margin-bottom:6px}
+.next p{font-size:14.5px;margin:0;color:var(--mute)}
+@media(max-width:760px){.next{grid-template-columns:1fr}}
+.soon{background:var(--panel);border-radius:4px;padding:clamp(24px,4vw,40px);margin:36px 0}
+.soon h2{font-size:24px;font-weight:700;margin-bottom:10px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:32px 0 8px;border-top:1px solid var(--line)}
+</style>
+<section class="view" id="v-case"><div class="wrap" id="case"></div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+</style>
+<footer><div class="wrap"><span>© 2026 Jungmin Lee</span><span>Client work shown at a high level due to confidentiality.</span></div></footer>
+
+<script>
+{
+const P=[
+ {id:'robotaxi',feat:1,title:'Robotaxi user journey',client:'Hyundai Motor Group',summary:'Riding along with Waymo users in San Francisco and Phoenix to shape Hyundai\'s US autonomous taxi.',type:'Generative',product:'Physical',market:'US',methods:'Shadowing, IDI, FGD',img:'assets/img/waymo-street.jpg',tone:'photo'},
+ {id:'samsung',feat:1,title:'Online purchase experience',client:'Samsung',summary:'Finding where shoppers struggle in Samsung\'s web and app purchase journey, and how to fix it.',type:'Evaluative',product:'Digital',market:'Global',methods:'Usability testing',tone:'t-black'},
+ {id:'future-cs',feat:1,title:'Digital customer journey',client:'Hyundai Motor Company',summary:'Rethinking how Hyundai\'s customer decision journey moves online.',type:'Generative',product:'Digital',market:'Korea',methods:'Survey, FGD, workshops',tone:'t-sand'},
+ {id:'lighting',feat:1,title:'Interior lighting clinic',client:'Hyundai Motor Group',summary:'Testing which cabin light brightness and color European drivers prefer, in real cars.',type:'Evaluative',product:'Physical',market:'Germany',methods:'Product clinic',tone:'t-grey'},
+ {id:'india',title:'India market intelligence',client:'Kia',summary:'What Indian car buyers value, and how Kia can grow its share.',type:'Generative',product:'Physical',market:'India',methods:'Survey, home visits, FGD, expert IDI',tone:'t-sand'},
+ {id:'materials',title:'Sustainable materials clinic',client:'Kia',summary:'How European consumers judge eco-friendly interior and exterior materials.',type:'Evaluative',product:'Physical',market:'Europe',methods:'Product clinic',tone:'t-black'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>`<a class="card" href="#${p.id}"><div class="thumb ${p.img?'photo':p.tone}">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:''}<span class="client">${esc(p.client)}</span><span class="p">${esc(p.title)}</span></div><h3>${esc(p.summary)}</h3><div class="tags"><span class="tag">${p.type}</span><span class="tag">${p.product}</span><span class="tag">${esc(p.market)}</span><span class="tag">${esc(p.methods)}</span></div></a>`;
+document.getElementById('featGrid').innerHTML=P.filter(p=>p.feat).map(card).join('');
+
+const F=['All','Generative','Evaluative','Digital','Physical'];let cur='All';
+const chips=document.getElementById('chips'),allGrid=document.getElementById('allGrid'),count=document.getElementById('count');
+function renderAll(){
+ chips.innerHTML=F.map(f=>`<button class="chip" aria-pressed="${f===cur}" data-f="${f}">${f}</button>`).join('');
+ const list=P.filter(p=>cur==='All'||p.type===cur||p.product===cur);
+ allGrid.innerHTML=list.length?list.map(card).join(''):'<div class="empty">No projects in this group yet.</div>';
+ count.textContent=list.length+' of '+P.length+' projects';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('jl-filter',cur)}catch(_){ }renderAll()});
+try{const s=localStorage.getItem('jl-filter');if(F.includes(s))cur=s}catch(_){}
+renderAll();
+
+const head=p=>`<div class="cs-hero"><a class="back" href="#projects">← All projects</a><h1>${esc(p.title)}</h1><p class="sub">${esc(p.summary)}</p>
+<div class="cs-meta"><div><b>Client</b>${esc(p.client)}</div><div><b>Research type</b>${p.type}</div><div><b>Product</b>${p.product} · ${esc(p.market)}</div><div><b>Methods</b>${esc(p.methods)}</div></div></div>`;
+const pager=i=>{const pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];return `<div class="pager"><a class="btn" href="#${pr.id}">← ${esc(pr.title)}</a><a class="btn" href="#${nx.id}">${esc(nx.title)} →</a></div>`};
+
+const lv=n=>[1,2,3].map(k=>`<i class="${k<=n?'f':''}"></i>`).join('');
+const ROBO=`
+<div class="cover"><img src="assets/img/waymo-street.jpg" alt="A Waymo autonomous taxi parked on a San Francisco street"></div>
+<div class="sec"><h2>Context</h2><div>
+ <p class="big">Hyundai was developing an autonomous ride-hailing vehicle for the US. Robotaxis were already running at scale in San Francisco and Phoenix, so real riders could show us what matters.</p>
+ <p><b>My role:</b> research lead for the qualitative work. I defined the research scope, wrote the interview guides, moderated the shadowing interviews, built the findings report, and presented key findings to Hyundai executives.</p>
+ <p class="mute">2024 · Desk research 3 weeks · Shadowing fieldwork 5 working days in the US</p>
+</div></div>
+
+<div class="sec"><h2>Problem</h2><div>
+ <p class="big">How can Hyundai build an autonomous taxi that riders prefer over the ones they already use?</p>
+ <p>I broke the business question into three research questions:</p>
+ <ol class="rq">
+  <li>What does today's US robotaxi landscape look like: who rides, and how does the public feel about it?</li>
+  <li>What behaviors, pain points, and unmet needs show up in real rides?</li>
+  <li>Which product directions would make a robotaxi competitive, short term and long term?</li>
+ </ol>
+</div></div>
+
+<div class="sec"><h2>Approach</h2><div>
+ <p class="big">From the market picture down to one rider in one seat.</p>
+ <div class="steps">
+  <div class="step lead"><b>Desk research &amp; social listening</b><span class="n">Reports, Reddit, Instagram, X</span><span class="lv">${lv(3)}</span></div>
+  <div class="step"><b>Focus groups</b><span class="n">n=10</span><span class="lv">${lv(2)}</span></div>
+  <div class="step lead"><b>Shadowing interviews</b><span class="n">n=5 · 120 min, ride-along</span><span class="lv">${lv(3)}</span></div>
+  <div class="step"><b>Expert interviews</b><span class="n">n=2</span><span class="lv">${lv(2)}</span></div>
+  <div class="step"><b>Online survey</b><span class="n">n=50</span><span class="lv">${lv(1)}</span></div>
+ </div>
+ <p class="legend">Bars show my level of contribution. Dark cards are the studies I led.</p>
+ <p><b>Why ride along?</b> People describe a ride differently from how they live it. Riding with them let me see hesitation at pickup, how they used the in-car screen, and what they did with a private cabin: things an interview room misses. Each session started with a short context interview in a café, then followed the full journey from hailing to drop-off.</p>
+ <p><b>Who:</b> San Francisco and Phoenix residents who had ridden Waymo or Cruise 3+ times in the past 6 months.</p>
+ <div class="pair">
+  <figure><img src="assets/img/in-ride-phone.jpg" alt="A rider adjusting ride settings in the Waymo app from the back seat" loading="lazy"><figcaption>Riders controlled climate and music from their phone.</figcaption></figure>
+  <figure><img src="assets/img/trunk.jpg" alt="Researchers checking trunk space of a robotaxi" loading="lazy"><figcaption>Checking real use of trunk and second-row space.</figcaption></figure>
+ </div>
+ <div class="callout">
+  <div><h3>Constraint: only 5 riders and 5 days</h3><p>To make the findings hold up, I rode myself. I set up scenarios a small sample might miss (an early stop, a missed pickup, a stop next to an obstacle, a cold cabin) and ran each one as a system walkthrough. It surfaced issues like a ride cancelled after 5 minutes and a door blocked by a trash bin.</p></div>
+  <img src="assets/img/waitlist.jpg" alt="Waymo app waitlist confirmation screen" loading="lazy">
+ </div>
+ <p><b>Analysis:</b> I mapped every observation on three axes (journey stage, product attribute, and rider emotion) to see where patterns cluster.</p>
+</div></div>
+
+<div class="sec"><h2>Insights</h2><div>
+ <p class="big">Trying it once changes everything. And riders value three things a human driver can't give them.</p>
+ <p>Public opinion was split. In social and survey data, roughly one in four people felt positive about robotaxis:</p>
+ <div class="bar" role="img" aria-label="Public perception: 26% positive, 44% unsure, 29% negative"><span style="width:26%;background:var(--sand);color:var(--sand-ink)">Positive 26%</span><span style="width:44%;background:var(--panel)">Unsure 44%</span><span style="width:30%;background:var(--block);color:#f1efea">Negative 29%</span></div>
+ <p>But people with even one first-hand ride showed far lower barriers to adoption. Among riders, three value pillars came up again and again:</p>
+ <div class="pillars">
+  <div class="pillar"><h3>Customization</h3><p>Riders set temperature, music, route, and UI through the app and in-car screens, so every ride feels like theirs.</p></div>
+  <div class="pillar"><h3>Consistency</h3><p>No driver means no variation. Arrival time, car condition, speed, and driving style stay the same every time.</p></div>
+  <div class="pillar"><h3>Private space</h3><p>Without a driver, the cabin becomes a personal room for calls, rest, or work, free of social pressure.</p></div>
+ </div>
+</div></div>
+
+<div class="sec"><h2>Impact</h2><div>
+ <p class="big">The pillars became the frame for Hyundai's robotaxi product direction.</p>
+ <p>I presented the findings to Hyundai executives as the foundation for the vehicle's user experience and product value. Hyundai's IONIQ 5 was later announced as Waymo's next-generation autonomous vehicle.</p>
+ <p><b>Where I'd take it next:</b></p>
+ <div class="next">
+  <div><b>Accessibility</b><p>Audio cues, inclusive interfaces, and space for wheelchair users.</p></div>
+  <div><b>Trust in driving software</b><p>Pickup accuracy, ride smoothness, and how the car explains itself.</p></div>
+  <div><b>People outside the car</b><p>How pedestrians and other drivers read a car with no driver.</p></div>
+ </div>
+</div></div>`;
+
+function soon(p){return `<div class="soon"><h2>Full case study coming soon</h2><p class="mute" style="margin:0">This page will cover the context, research questions, approach, key insights, and impact of the study.</p></div>`}
+
+const views=['home','about','projects'];
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+function route(){
+ const h=location.hash.slice(1)||'home';
+ const i=P.findIndex(p=>p.id===h);
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ if(i>-1){const p=P[i];document.getElementById('case').innerHTML=head(p)+(p.id==='robotaxi'?ROBO:soon(p))+pager(i);document.getElementById('v-case').classList.add('on');document.title=p.title+' — Jungmin Lee'}
+ else{const v=views.includes(h)?h:'home';document.getElementById('v-'+v).classList.add('on');document.title='Jungmin Lee — UX Researcher'}
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.dataset.r===h||(i>-1&&a.dataset.r==='projects')));
+ nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);
+}
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
