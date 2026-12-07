@@ -76,11 +76,12 @@ a{color:inherit}img{max-width:100%;display:block}
 <main>
 <!-- ============ HOME ============ -->
 <style>
-.hero{padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(48px,7vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(28px,6vw,120px);align-items:center}
+.hero{padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(48px,7vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(260px,26vw,440px));gap:clamp(28px,4vw,72px);align-items:center}
 .hero .intro{margin-bottom:clamp(0px,5vw,90px)}
 .hero .intro p{font:300 clamp(24px,2.5vw,38px)/1.3 Poppins,sans-serif;letter-spacing:-.02em;margin:0;max-width:24ch;text-wrap:pretty}
+@media(min-width:1100px){.hero .intro p{font-size:var(--two,1.7vw);max-width:none}.hero .intro .ln{display:block;white-space:nowrap}}
 .hero .intro b{font-weight:600}
-.hero .me{margin:0;aspect-ratio:1/1;overflow:hidden;justify-self:end;width:100%;max-width:600px}
+.hero .me{margin:0;aspect-ratio:1/1;overflow:hidden;justify-self:end;width:100%;max-width:440px}
 .hero .me img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .intro{margin-bottom:0}.hero .me{justify-self:start}}
 .t-black{background:var(--block);color:#f1efea}.t-sand{background:var(--sand);color:var(--sand-ink)}
@@ -94,7 +95,7 @@ a{color:inherit}img{max-width:100%;display:block}
  <div class="wrap hero">
   <div class="intro">
    <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jungmin Lee, UX Researcher</h1>
-   <p>I am a curious and meticulous <b>UX Researcher</b> with nearly 5&nbsp;years of experience<br>turning user and market insights into product decisions.</p>
+   <p><span class="ln">I am a curious and meticulous <b>UX Researcher</b> with nearly 5&nbsp;years of experience</span> <span class="ln">turning user and market insights into product decisions.</span></p>
   </div>
   <figure class="me"><img src="assets/img/jungmin.jpg" alt="Portrait of Jungmin Lee"></figure>
  </div>
